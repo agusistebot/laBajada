@@ -2,7 +2,7 @@
  * Pega aquí la URL de implementación de tu Google Apps Script:
  * Ejemplo: 'https://script.google.com/macros/s/AKfycbx.../exec'
  */
-const APPS_SCRIPT_URL = 'https://script.google.com/a/macros/andamosvolando.com/s/AKfycbxBJGdsPl_xLlVLUzCbjB7oFDrpQ48HmOp4gs_eaQmewhGaLlaDGxh8vHdS2ej81NJZ/exechttps://script.google.com/macros/s/AKfycbxBJGdsPl_xLlVLUzCbjB7oFDrpQ48HmOp4gs_eaQmewhGaLlaDGxh8vHdS2ej81NJZ/exec';
+const APPS_SCRIPT_URL = '';
 
 const NOTE_COLORS = ['#FFC567', '#FC7DA8', '#1B88CA', '#FE5A48', '#009A5D'];
 const NOTE_ROTATIONS = [-2.6, 2.1, -1.8, 2.8, -2.2, 1.6];
