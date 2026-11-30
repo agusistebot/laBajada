@@ -272,7 +272,6 @@ body {
   width: 100%;
   max-height: calc(100vh - var(--header-h) - 10px);
   display: flex;
-  padding-bottom: 20px;
   flex-direction: column;
   z-index: 130;
 }
