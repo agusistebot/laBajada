@@ -98,10 +98,8 @@ body {
   left: 0;
   right: 0;
   height: var(--header-h);
-  background: #ffffff;
   border-radius: 0 0 42px 42px;
   z-index: 120;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
 }
 
 .header-inner {
@@ -159,6 +157,7 @@ body {
   text-transform: uppercase;
   color: #ffffff;
   margin-bottom: 22px;
+  margin-top: 22px;
   flex-shrink: 0;
 }
 
@@ -191,7 +190,7 @@ body {
 
 .notes-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 26px 22px;
   align-items: stretch;
 }
@@ -273,6 +272,7 @@ body {
   width: 100%;
   max-height: calc(100vh - var(--header-h) - 10px);
   display: flex;
+  padding-bottom: 20px;
   flex-direction: column;
   z-index: 130;
 }
@@ -619,7 +619,7 @@ body {
     position: fixed;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: 70px;
     max-height: 92vh;
     z-index: 150;
     transform: translateY(calc(100% - 76px));
