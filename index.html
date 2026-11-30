@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; frame-src https://challenges.cloudflare.com; base-uri 'self'; form-action 'self';"
+  />
+  <title>La Bajada 2026 — Dejá tu excusa</title>
+
+  <!-- Precarga de las tipografías principales -->
+  <link rel="preload" href="assets/fonts/Timun-Black.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/fonts/FuturaPTBook.otf" as="font" type="font/otf" crossorigin />
+  <link rel="preload" href="assets/fonts/FuturaPTDemi.otf" as="font" type="font/otf" crossorigin />
+
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Si activas Cloudflare Turnstile, descomenta la siguiente línea:
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  -->
+</head>
+<body>
+
+  <!-- Header fijo -->
+  <header class="top-header">
+    <div class="header-inner">
+      <img src="assets/La Bajada.png" alt="La Bajada 2026" class="logo-bajada" />
+      <img src="assets/Andamos Bajando.png" alt="Andamos Bajando" class="logo-andamos" />
+    </div>
+  </header>
+
+  <!-- Layout principal -->
+  <main class="main-stage">
+    <!-- Columna izquierda (Desktop) / Muro completo (Mobile) -->
+    <section class="wall-column">
+      <h1 class="hero-title">
+        CONTANOS TU <span>EXCUSA</span><br />
+        Y PARTICIPÁ POR UN<br />
+        <span>VIAJE A FLORIPA</span>
+      </h1>
+
+      <!-- Contenedor con scroll independiente para los papelitos -->
+      <div class="notes-scroll" id="notesScroll" aria-live="polite">
+        <div class="notes-grid" id="notesGrid">
+          <!-- Los papelitos se cargan dinámicamente aquí -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Backdrop oscuro sutil al abrir el formulario en mobile -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+    <!-- Formulario fijo en Desktop / Cajón desplegable en Mobile -->
+    <aside class="form-panel" id="formPanel" aria-label="Formulario para dejar tu excusa">
+      <button type="button" class="hat-trigger" id="hatTrigger" aria-expanded="false" aria-controls="excuseForm">
+        <img src="assets/Headerform.png" alt="¿Ya estás bajando? Dejá tu excusa en" class="header-form-img" />
+      </button>
+
+      <div class="form-card" id="formCard">
+        <form id="excuseForm" autocomplete="on">
+          <div class="input-line">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" maxlength="80" required />
+          </div>
+
+          <div class="input-line">
+            <label for="telefono">Teléfono:</label>
+            <input type="tel" id="telefono" name="telefono" maxlength="40" required />
+          </div>
+
+          <div class="input-line">
+            <label for="mail">Mail:</label>
+            <input type="email" id="mail" name="mail" maxlength="120" required />
+          </div>
+
+          <div class="excusa-block" id="excusaOrigin">
+            <label for="excusa" class="excusa-label">¡La Excusa!</label>
+            <textarea
+              id="excusa"
+              name="excusa"
+              rows="4"
+              maxlength="190"
+              required
+            ></textarea>
+          </div>
+
+          <!-- Campo trampa anti-bots (Honeypot invisible para usuarios reales) -->
+          <div class="hp-wrap" aria-hidden="true">
+            <label for="websiteTrap">Sitio web</label>
+            <input
+              type="text"
+              name="website_trap"
+              id="websiteTrap"
+              tabindex="-1"
+              autocomplete="off"
+            />
+          </div>
+
+          <!-- Si activas Cloudflare Turnstile, descomenta el siguiente bloque y coloca tu Site Key:
+          <div class="cf-turnstile" data-sitekey="TU_SITE_KEY_AQUI" data-theme="light"></div>
+          -->
+
+          <p class="legal-note">
+            Los datos de contacto son solo para avisar en caso de salir ganando el sorteo. No se publicaran en esta web.
+          </p>
+
+          <p class="form-feedback" id="formFeedback" role="alert" hidden></p>
+
+          <div class="submit-wrap">
+            <img src="assets/LentesSol.png" alt="" class="sunglasses-deco" aria-hidden="true" />
+            <button type="submit" class="submit-btn" id="submitBtn">
+              Enviar excusa y Participar
+            </button>
+          </div>
+        </form>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Capa de animación: Plegado de papel + Avión + Estela punteada -->
+  <div class="fx-layer" id="fxLayer" aria-hidden="true">
+    <svg class="flight-svg" id="flightSvg">
+      <defs>
+        <mask id="trailMask">
+          <path id="flightMaskPath" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" />
+        </mask>
+      </defs>
+      <path
+        id="flightTrailVis"
+        fill="none"
+        stroke="#FFC567"
+        stroke-width="3.5"
+        stroke-dasharray="9 11"
+        stroke-linecap="round"
+        mask="url(#trailMask)"
+      />
+    </svg>
+
+    <div class="folding-sheet" id="foldingSheet">
+      <div class="sheet-flap sheet-flap-left"></div>
+      <div class="sheet-body" id="foldingText"></div>
+      <div class="sheet-flap sheet-flap-right"></div>
+    </div>
+
+    <div class="paper-plane" id="paperPlane">
+      <svg viewBox="0 0 68 52" width="68" height="52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="4,6 64,26 18,27" fill="#FFC567" stroke="#181818" stroke-width="2" stroke-linejoin="round" />
+        <polygon points="18,27 64,26 24,43" fill="#E09F3E" stroke="#181818" stroke-width="2" stroke-linejoin="round" />
+        <polygon points="8,47 64,26 22,34" fill="#FFC567" stroke="#181818" stroke-width="2" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
