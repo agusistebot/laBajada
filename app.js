@@ -1,8 +1,11 @@
 /**
- * Pega aquí la URL de implementación de tu Google Apps Script:
+ * Pega aquí la URL de implementación de tu Google Apps Script (solo se usa para ENVIAR excusas):
  * Ejemplo: 'https://script.google.com/macros/s/AKfycbx.../exec'
  */
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxBJGdsPl_xLlVLUzCbjB7oFDrpQ48HmOp4gs_eaQmewhGaLlaDGxh8vHdS2ej81NJZ/exec';
+
+// Excusas aprobadas: este archivo lo actualiza el Apps Script en el repo después de cada revisión.
+const EXCUSAS_URL = 'excusas.json';
 
 const NOTE_COLORS = ['#FFC567', '#FC7DA8', '#1B88CA', '#FE5A48', '#009A5D'];
 const NOTE_ROTATIONS = [-2.6, 2.1, -1.8, 2.8, -2.2, 1.6];
@@ -129,18 +132,18 @@ function sincronizarPendientesConAprobadas(textosAprobados) {
 async function cargarExcusas() {
   let aprobadas = [];
 
-  if (APPS_SCRIPT_URL) {
-    try {
-      const res = await fetch(APPS_SCRIPT_URL, { method: 'GET' });
+  try {
+    // El parámetro cambia cada 5 minutos para que el navegador no muestre una versión vieja del archivo.
+    const version = Math.floor(Date.now() / (5 * 60 * 1000));
+    const res = await fetch(`${EXCUSAS_URL}?v=${version}`);
+    if (res.ok) {
       const data = await res.json();
-      if (data.ok && Array.isArray(data.excusas)) {
-        aprobadas = data.excusas
-          .map(item => (item && typeof item.excusa === 'string' ? item.excusa : ''))
-          .filter(Boolean);
+      if (Array.isArray(data.excusas)) {
+        aprobadas = data.excusas.filter(texto => typeof texto === 'string' && texto.trim());
       }
-    } catch (err) {
-      console.error('Error al obtener excusas aprobadas:', err);
     }
+  } catch (err) {
+    console.error('Error al obtener excusas aprobadas:', err);
   }
 
   if (aprobadas.length === 0 && !APPS_SCRIPT_URL) {
