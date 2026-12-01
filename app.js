@@ -2,12 +2,15 @@
  * Pega aquí la URL de implementación de tu Google Apps Script:
  * Ejemplo: 'https://script.google.com/macros/s/AKfycbx.../exec'
  */
-const APPS_SCRIPT_URL = '';
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxBJGdsPl_xLlVLUzCbjB7oFDrpQ48HmOp4gs_eaQmewhGaLlaDGxh8vHdS2ej81NJZ/exec';
 
 const NOTE_COLORS = ['#FFC567', '#FC7DA8', '#1B88CA', '#FE5A48', '#009A5D'];
 const NOTE_ROTATIONS = [-2.6, 2.1, -1.8, 2.8, -2.2, 1.6];
 const PENDING_STORAGE_KEY = 'bajada2026_excusas_pendientes';
 const PENDING_LEGEND = '*Este mensaje está pendiente de publicarse, de momento solo puedes verlo tu.';
+// La IA revisa 4 veces por día. Si pasado este tiempo la excusa no apareció publicada,
+// es porque fue rechazada: se deja de mostrar como "pendiente".
+const PENDING_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
 // Excusas iniciales de respaldo (se muestran si aún no conectaste APPS_SCRIPT_URL)
 const DEMO_EXCUSES = [
@@ -77,31 +80,49 @@ function crearElementoNota(texto, { pendiente = false, oculto = false, indice = 
   return article;
 }
 
+// Misma normalización que hace el servidor (junta espacios y saltos de línea),
+// para poder reconocer la excusa propia cuando ya fue publicada.
+function normalizarTexto(texto) {
+  return String(texto || '').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
 function leerPendientesLocales() {
   try {
-    return JSON.parse(localStorage.getItem(PENDING_STORAGE_KEY) || '[]');
+    const items = JSON.parse(localStorage.getItem(PENDING_STORAGE_KEY) || '[]');
+    return Array.isArray(items) ? items.filter(item => item && typeof item.texto === 'string') : [];
   } catch {
     return [];
+  }
+}
+
+function escribirPendientesLocales(items) {
+  try {
+    localStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify(items));
+  } catch {
+    // Navegación privada o almacenamiento lleno: simplemente no se recuerda el pendiente.
   }
 }
 
 function guardarPendienteLocal(texto) {
   const actuales = leerPendientesLocales();
   actuales.unshift({ texto, fecha: Date.now() });
-  localStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify(actuales.slice(0, 10)));
+  escribirPendientesLocales(actuales.slice(0, 10));
 }
 
 function eliminarPendienteLocal(texto) {
   const filtrados = leerPendientesLocales().filter(item => item.texto !== texto);
-  localStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify(filtrados));
+  escribirPendientesLocales(filtrados);
 }
 
 function sincronizarPendientesConAprobadas(textosAprobados) {
-  const setAprobados = new Set(textosAprobados.map(t => t.trim().toLowerCase()));
+  const setAprobados = new Set(textosAprobados.map(normalizarTexto));
+  const ahora = Date.now();
   const filtrados = leerPendientesLocales().filter(
-    item => !setAprobados.has(item.texto.trim().toLowerCase())
+    item =>
+      !setAprobados.has(normalizarTexto(item.texto)) &&
+      ahora - (Number(item.fecha) || 0) < PENDING_MAX_AGE_MS
   );
-  localStorage.setItem(PENDING_STORAGE_KEY, JSON.stringify(filtrados));
+  escribirPendientesLocales(filtrados);
   return filtrados;
 }
 
@@ -113,7 +134,9 @@ async function cargarExcusas() {
       const res = await fetch(APPS_SCRIPT_URL, { method: 'GET' });
       const data = await res.json();
       if (data.ok && Array.isArray(data.excusas)) {
-        aprobadas = data.excusas.map(item => item.excusa);
+        aprobadas = data.excusas
+          .map(item => (item && typeof item.excusa === 'string' ? item.excusa : ''))
+          .filter(Boolean);
       }
     } catch (err) {
       console.error('Error al obtener excusas aprobadas:', err);
@@ -361,7 +384,7 @@ excuseForm.addEventListener('submit', async e => {
   const digitosTel = payload.telefono.replace(/\D/g, '');
 
   if (!payload.nombre || digitosTel.length < 7 || !emailValido || payload.excusa.length < 5) {
-    mostrarFeedback('Por favor revisá que tu teléfono, mail y excusa estén completos.');
+    mostrarFeedback('Por favor revisá que tu nombre, teléfono, mail y excusa estén completos.');
     return;
   }
 
@@ -376,6 +399,7 @@ excuseForm.addEventListener('submit', async e => {
   notesGrid.prepend(nuevaNota);
   guardarPendienteLocal(payload.excusa);
 
+  // text/plain evita el "preflight" CORS, que Apps Script no soporta.
   const envioPromesa = APPS_SCRIPT_URL
     ? fetch(APPS_SCRIPT_URL, {
         method: 'POST',
@@ -384,24 +408,31 @@ excuseForm.addEventListener('submit', async e => {
       })
         .then(res => res.json())
         .catch(err => {
+          // Antes esto se tomaba como éxito: el usuario creía que participaba y la excusa
+          // nunca llegaba a la planilla. Ahora se le avisa para que vuelva a intentar.
           console.error('Error enviando a Google Sheets:', err);
-          return { ok: true };
+          return {
+            ok: false,
+            error: 'No pudimos enviar tu excusa. Revisá tu conexión e intentá de nuevo.'
+          };
         })
     : Promise.resolve({ ok: true });
 
   await animarAvionHastaMuro(payload.excusa, nuevaNota);
   const resultadoServidor = await envioPromesa;
 
-  if (resultadoServidor && resultadoServidor.ok === false) {
+  if (!resultadoServidor || resultadoServidor.ok !== true) {
     nuevaNota.remove();
     eliminarPendienteLocal(payload.excusa);
-    mostrarFeedback(resultadoServidor.error || 'No se pudo registrar tu excusa.');
+    mostrarFeedback((resultadoServidor && resultadoServidor.error) || 'No se pudo registrar tu excusa.');
     if (esMobile()) abrirFormularioMobile();
   } else {
     excuseForm.reset();
-    if (window.turnstile) {
-      window.turnstile.reset();
-    }
+  }
+
+  // El token de Turnstile sirve para un solo envío: se renueva siempre, salió bien o mal.
+  if (window.turnstile) {
+    window.turnstile.reset();
   }
 
   submitBtn.disabled = false;
