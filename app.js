@@ -4,6 +4,7 @@
  */
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxBJGdsPl_xLlVLUzCbjB7oFDrpQ48HmOp4gs_eaQmewhGaLlaDGxh8vHdS2ej81NJZ/exec';
 
+
 // Excusas aprobadas: este archivo lo actualiza el Apps Script en el repo después de cada revisión.
 const EXCUSAS_URL = 'excusas.json';
 

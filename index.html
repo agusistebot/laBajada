@@ -9,12 +9,18 @@
   />
   <title>La Bajada 2026 — Dejá tu excusa</title>
 
+  <!-- Favicon (heladerita) -->
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
   <!-- Precarga de las tipografías principales -->
   <link rel="preload" href="assets/fonts/Timun-Black.ttf" as="font" type="font/ttf" crossorigin />
   <link rel="preload" href="assets/fonts/FuturaPTBook.otf" as="font" type="font/otf" crossorigin />
   <link rel="preload" href="assets/fonts/FuturaPTDemi.otf" as="font" type="font/otf" crossorigin />
 
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="bases.css" />
   <!-- Si activas Cloudflare Turnstile, descomenta la siguiente línea:
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   -->
@@ -113,9 +119,120 @@
             </button>
           </div>
         </form>
+
+        <button type="button" class="bases-link" id="basesLink" aria-haspopup="dialog" aria-controls="basesDialog">
+          Términos y condiciones
+        </button>
       </div>
     </aside>
   </main>
+
+  <!-- =========================================================
+       BASES Y CONDICIONES (ventana que abre el link "Términos y condiciones")
+       Para cambiar el texto, editá lo que está dentro de <div class="bases-body">.
+       ========================================================= -->
+  <dialog class="bases-dialog" id="basesDialog" aria-labelledby="basesTitulo">
+    <header class="bases-header">
+      <h2 id="basesTitulo">Bases y condiciones <span>Sorteo La Bajada 2026</span></h2>
+      <button type="button" class="bases-cerrar" id="basesCerrar" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+        </svg>
+      </button>
+    </header>
+    <div class="bases-body">
+        <h3>1. Organizador y objeto</h3>
+        <p>Andamos SA, con domicilio en Paraguay 1266, esquina Soriano, que opera bajo la marca Andamos Volando (en adelante, "el Organizador"), organiza el sorteo "La Bajada 2026" (en adelante, "el Sorteo").</p>
+        <p>El Sorteo se realiza en el marco de La Bajada, que no tiene una fecha fija. Su premio es un viaje a Florianópolis para dos personas en ómnibus, que se sortea entre quienes envíen su excusa en <a href="https://labajada.andamosvolando.com/">labajada.andamosvolando.com</a> (en adelante, "el Sitio").</p>
+        <p>La participación es gratuita y sin obligación de compra.</p>
+        <h3>2. Aceptación de las bases</h3>
+        <p>Participar en el Sorteo implica conocer y aceptar íntegramente estas bases. Quien no esté de acuerdo con ellas debe abstenerse de participar.</p>
+        <p>Las bases estarán disponibles en el Sitio durante toda la vigencia del Sorteo. Lo que no esté previsto en ellas será resuelto por el Organizador, sin alterar la esencia del Sorteo.</p>
+        <h3>3. Vigencia y ámbito</h3>
+        <p>Se puede participar desde el 1ro de diciembre del 2026 hasta las 23:59 h (hora de Uruguay) del día en que se realice La Bajada. Las excusas recibidas después de ese momento no entran al sorteo.</p>
+        <p>El Sorteo es válido en todo el territorio de la República Oriental del Uruguay.</p>
+        <h3>4. Quiénes pueden participar</h3>
+        <p>Pueden participar las personas físicas que cumplan estas dos condiciones:</p>
+        <ul>
+        <li>Ser mayores de 18 años al momento de participar.</li>
+        <li>Residir en Uruguay y tener documento de identidad vigente.</li>
+        </ul>
+        <p>No pueden participar los empleados del Organizador ni de las empresas vinculadas a la organización de La Bajada y del Sorteo. Tampoco sus cónyuges, concubinos y familiares hasta el segundo grado de consanguinidad o afinidad.</p>
+        <h3>5. Cómo participar</h3>
+        <p>Para participar hay que enviar una excusa a través del formulario del Sitio:</p>
+        <ol>
+        <li>Ingresar a <a href="https://labajada.andamosvolando.com/">labajada.andamosvolando.com</a>.</li>
+        <li>Completar nombre, teléfono y correo electrónico con datos reales, propios y vigentes.</li>
+        <li>Escribir la excusa en el campo "¡La Excusa!" y presionar "Enviar excusa y Participar".</li>
+        </ol>
+        <p>Cada persona participa con una sola chance, sin importar cuántas excusas envíe. Los envíos con el mismo correo electrónico o el mismo teléfono se consideran de una misma persona.</p>
+        <p>La persona ganadora debe ser la titular de los datos ingresados en el formulario.</p>
+        <h3>6. Excusas que no se tomarán en cuenta</h3>
+        <p>El Organizador descartará, sin previo aviso, las participaciones que incumplan estas bases, y esas participaciones no entrarán al sorteo. No se tomarán en cuenta los envíos con:</p>
+        <ul>
+        <li><strong>Contenido ofensivo:</strong> insultos, agravios, amenazas o mensajes discriminatorios por origen, etnia, género, orientación sexual, religión, discapacidad u otra condición.</li>
+        <li><strong>Contenido inapropiado:</strong> material obsceno, sexual explícito o violento, o que promueva delitos o conductas ilegales.</li>
+        <li><strong>Spam:</strong> publicidad, enlaces, mensajes repetidos o sin relación con el Sorteo, y envíos masivos o automatizados (bots, scripts u otros medios).</li>
+        <li><strong>Afectación a terceros:</strong> mensajes que expongan datos personales de otras personas o afecten su honor, intimidad o imagen.</li>
+        <li><strong>Contenido ajeno:</strong> textos copiados de otras personas o que infrinjan derechos de terceros.</li>
+        <li><strong>Datos inválidos:</strong> formularios con datos falsos, incompletos o de otra persona.</li>
+        </ul>
+        <p>La evaluación de cada excusa queda a criterio exclusivo del Organizador. Si un incumplimiento se detecta después del sorteo, la persona pierde el premio y este pasa al suplente que corresponda.</p>
+        <h3>7. Premio</h3>
+        <p>Se sortea un único premio: un viaje a Florianópolis (Santa Catarina, Brasil) para dos personas, en ómnibus.</p>
+        </ul>
+        <p><strong>No incluye:</strong> todo lo que no figure en la lista anterior, como traslados hasta la terminal de salida, comidas, excursiones, gastos personales, seguro de viaje y trámites de documentación.</p>
+        <p><strong>Condiciones del premio:</strong></p>
+        <ul>
+        <li>El viaje queda sujeto a disponibilidad. Quedan excluidas de alta temporada o con limitaciónes de cupo.</li>
+        <li>Las fechas de viaje se coordinan con el Organizador con al menos 30 días de anticipación.</li>
+        <li>La persona ganadora elige libremente a su acompañante.</li>
+        <li>Ambos viajeros deben contar con documentación vigente para ingresar a Brasil. Si el acompañante es menor de edad, deberá tener además las autorizaciones de viaje que exija la normativa.</li>
+        <li>El premio es personal e intransferible. No puede canjearse por dinero ni por otros bienes o servicios.</li>
+        <li>Si el premio no se utiliza dentro del plazo indicado, se pierde sin derecho a compensación.</li>
+        <li>Por causas ajenas al Organizador, los servicios podrán sustituirse por otros de características y valor similares.</li>
+        </ul>
+        <h3>8. Sorteo</h3>
+        <p>El sorteo se realizará el primer día hábil siguiente al día en que se realice La Bajada. Se consideran hábiles los días de lunes a viernes, salvo feriados en Uruguay. Por ejemplo, si La Bajada es un sábado, el sorteo será el lunes siguiente.</p>
+        <p>Un sistema informático elegirá al azar una persona ganadora y dos suplentes, en orden, entre todas las participaciones válidas. El sorteo se realizará ante escribano público, que labrará el acta correspondiente.</p>
+        <p>Como La Bajada no tiene una fecha fija, el sorteo no tiene una fecha anunciada de antemano: queda determinada por el día en que se realice La Bajada.</p>
+        <h3>9. Comunicación y entrega del premio</h3>
+        <p>El Organizador contactará a la persona ganadora por teléfono (llamada o WhatsApp) y por correo electrónico, dentro de los 2 días hábiles siguientes al sorteo.</p>
+        <ul>
+        <li>La persona ganadora debe responder y aceptar el premio dentro de los 5 días hábiles siguientes al primer contacto.</li>
+        <li>Para recibirlo, debe acreditar su identidad con documento vigente y cumplir todas las condiciones de estas bases.</li>
+        <li>Si no responde en plazo, no acredita su identidad, no cumple las condiciones o rechaza el premio, pierde el derecho a recibirlo.</li>
+        <li>En ese caso se contactará al primer suplente y, de ser necesario, al segundo, con los mismos plazos y condiciones.</li>
+        <li>Si ninguno acepta el premio, el sorteo quedará desierto.</li>
+        </ul>
+        <p>La entrega se documentará con una constancia firmada por la persona ganadora. Los gastos necesarios para recibir y usar el premio que no estén incluidos en él corren por su cuenta.</p>
+        <h3>10. Datos personales</h3>
+        <p>Los datos ingresados en el formulario (nombre, teléfono, correo electrónico y excusa) se incorporan a una base de datos de Andamos SA. El Organizador es responsable de su tratamiento, conforme a la Ley N.º 18.331 de Protección de Datos Personales y su normativa complementaria.</p>
+        <ul>
+        <li><strong>Finalidad:</strong> gestionar la participación, realizar el sorteo y contactar a la persona ganadora.</li>
+        <li><strong>Confidencialidad:</strong> el teléfono y el correo electrónico no se publicarán. Solo se compartirán con los prestadores del viaje, para emitir los servicios del premio, o cuando lo exija la ley.</li>
+        <li><strong>Conservación:</strong> los datos se eliminarán dentro de los [90] días siguientes a la entrega del premio, salvo obligación legal de conservarlos.</li>
+        <li><strong>Derechos:</strong> cada participante puede ejercer sus derechos de acceso, rectificación, actualización, inclusión o supresión escribiendo a [CORREO DE CONTACTO].</li>
+        </ul>
+        <p>Entregar los datos es voluntario, pero es necesario para participar.</p>
+        <h3>11. Difusión del ganador y uso de las excusas</h3>
+        <p>Cada participante declara que su excusa es propia y original. Al participar, autoriza al Organizador a publicarla en el Sitio y en las redes sociales de Andamos Volando, sin compensación alguna.</p>
+        <ul>
+        <li>Las excusas se publicarán de forma anónima, sin nombre de pila ni ningún otro dato personal de quien la envió.</li>
+        <li>La excusa ganadora también se publicará de forma anónima.</li>
+        <li>El uso de la imagen o la voz de la persona ganadora (fotos o videos) requerirá su consentimiento previo y por separado.</li>
+        <li>El Organizador no está obligado a publicar ninguna excusa.</li>
+        </ul>
+        <h3>12. Responsabilidad, modificaciones y ley aplicable</h3>
+        <ul>
+        <li>El Organizador no responde por fallas técnicas, de conexión o del Sitio que impidan o demoren el envío de una excusa.</li>
+        <li>Los servicios del viaje los prestan terceros. El Organizador no responde por hechos de esos prestadores ajenos a su control, sin perjuicio de los derechos que la normativa de defensa del consumidor reconoce.</li>
+        <li>Por caso fortuito o fuerza mayor, el Organizador podrá modificar, suspender o cancelar el Sorteo, informándolo en el Sitio. Los cambios no reducirán el premio ni alterarán la esencia del Sorteo.</li>
+        <li>Las consultas sobre el Sorteo se reciben en [CORREO DE CONTACTO].</li>
+        <li>Estas bases se rigen por las leyes de la República Oriental del Uruguay. Cualquier controversia se someterá a los tribunales competentes de Montevideo.</li>
+        </ul>
+    </div>
+  </dialog>
 
   <!-- Capa de animación: Plegado de papel + Avión + Estela punteada -->
   <div class="fx-layer" id="fxLayer" aria-hidden="true">
@@ -152,5 +269,6 @@
   </div>
 
   <script src="app.js"></script>
+  <script src="bases.js"></script>
 </body>
 </html>
