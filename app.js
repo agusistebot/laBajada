@@ -7,6 +7,9 @@ const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxBJGdsPl_xLlVL
 // Excusas aprobadas: este archivo lo actualiza el Apps Script en el repo después de cada revisión.
 const EXCUSAS_URL = 'excusas.json';
 
+// Largo máximo de la excusa (igual que maxlength en index.html y LARGO_MAX en Codigo.gs)
+const MAX_LARGO_EXCUSA = 140;
+
 const NOTE_COLORS = ['#FFC567', '#FC7DA8', '#1B88CA', '#FE5A48', '#009A5D'];
 const NOTE_ROTATIONS = [-2.6, 2.1, -1.8, 2.8, -2.2, 1.6];
 const PENDING_STORAGE_KEY = 'bajada2026_excusas_pendientes';
@@ -388,6 +391,11 @@ excuseForm.addEventListener('submit', async e => {
 
   if (!payload.nombre || digitosTel.length < 7 || !emailValido || payload.excusa.length < 5) {
     mostrarFeedback('Por favor revisá que tu nombre, teléfono, mail y excusa estén completos.');
+    return;
+  }
+
+  if (payload.excusa.length > MAX_LARGO_EXCUSA) {
+    mostrarFeedback(`Tu excusa puede tener hasta ${MAX_LARGO_EXCUSA} caracteres (tiene ${payload.excusa.length}).`);
     return;
   }
 
