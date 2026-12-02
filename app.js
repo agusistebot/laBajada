@@ -163,9 +163,38 @@ async function cargarExcusas() {
     notesGrid.appendChild(crearElementoNota(item.texto, { pendiente: true }));
   });
 
-  aprobadas.forEach(texto => {
-    notesGrid.appendChild(crearElementoNota(texto, { pendiente: false }));
-  });
+  // Las aprobadas se dibujan por tandas: primero las más nuevas y el resto a medida que se baja
+  notasPorDibujar = aprobadas.slice();
+  dibujarSiguienteTanda();
+}
+
+/* El muro puede tener cientos de excusas. Para que cargue rápido (sobre todo en el celular)
+   se dibujan NOTAS_POR_TANDA papelitos y, cuando la persona se acerca al final, la tanda siguiente. */
+const NOTAS_POR_TANDA = 60;
+let notasPorDibujar = [];
+
+const finDelMuro = document.createElement('div');
+finDelMuro.setAttribute('aria-hidden', 'true');
+notesScroll.appendChild(finDelMuro);
+
+const observadorMuro = 'IntersectionObserver' in window
+  ? new IntersectionObserver(entradas => {
+      if (entradas.some(e => e.isIntersecting)) dibujarSiguienteTanda();
+    }, { root: notesScroll, rootMargin: '0px 0px 900px 0px' })
+  : null;
+
+function dibujarSiguienteTanda() {
+  // Navegadores muy viejos: se dibuja todo de una
+  const cantidad = observadorMuro ? NOTAS_POR_TANDA : notasPorDibujar.length;
+  const tanda = notasPorDibujar.splice(0, cantidad);
+  const fragmento = document.createDocumentFragment();
+  tanda.forEach(texto => fragmento.appendChild(crearElementoNota(texto, { pendiente: false })));
+  notesGrid.appendChild(fragmento);
+
+  if (!observadorMuro) return;
+  // Se vuelve a observar el final: si todavía está a la vista (pantallas altas), se dibuja otra tanda
+  observadorMuro.unobserve(finDelMuro);
+  if (notasPorDibujar.length > 0) observadorMuro.observe(finDelMuro);
 }
 
 function mostrarFeedback(mensaje) {
